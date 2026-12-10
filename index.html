@@ -9,6 +9,10 @@
   <meta property="og:description" content="Timestamped notes for any video. No more pausing to open Notion."/>
   <meta property="og:type" content="website"/>
   <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png"/>
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"/>
+  <link rel="manifest" href="site.webmanifest"/>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -89,46 +93,14 @@
     /* HERO MOCKUP */
     .hero-mockup { max-width: 900px; margin: 0 auto; padding: 0 24px 56px; }
     .mockup-frame { background: #fff; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: 0 8px 40px rgba(0,0,0,0.10), 0 1px 3px rgba(0,0,0,0.06); }
-    .mockup-bar { background: #f0f0ee; border-bottom: 0.5px solid var(--border); padding: 9px 14px; display: flex; align-items: center; gap: 10px; }
-    .mockup-dots { display: flex; gap: 5px; }
-    .mockup-dots span { width: 10px; height: 10px; border-radius: 50%; background: #ddd; }
-    .mockup-url { flex: 1; background: #fff; border: 0.5px solid var(--border); border-radius: 5px; padding: 3px 10px; font-size: 11px; color: var(--muted); text-align: center; }
-    .mockup-icons { display: flex; gap: 8px; opacity: 0.5; }
-    .mockup-body { display: flex; height: 360px; }
-    .mockup-video { flex: 1; background: #fff; display: flex; flex-direction: column; border-right: 0.5px solid var(--border); }
-    .yt-nav { padding: 8px 14px; display: flex; align-items: center; gap: 12px; border-bottom: 0.5px solid var(--border); background: #fff; }
-    .yt-logo { display: flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600; color: var(--text); }
-    .yt-search { flex: 1; max-width: 200px; background: #f8f8f8; border: 0.5px solid var(--border); border-radius: 99px; padding: 3px 12px; font-size: 11px; color: var(--muted); }
-    .video-content { flex: 1; background: #0a0a0a; overflow: hidden; }
-    .video-illustration { width: 100%; height: 100%; display: block; }
-    .video-progress { background: #111; padding: 6px 10px 8px; }
-    .progress-bar { height: 3px; background: rgba(255,255,255,0.15); border-radius: 2px; margin-bottom: 6px; }
-    .progress-fill { width: 29%; height: 100%; background: #ff0000; border-radius: 2px; position: relative; }
-    .progress-fill::after { content: ''; position: absolute; right: -4px; top: -3px; width: 9px; height: 9px; border-radius: 50%; background: #ff0000; }
-    .video-controls { display: flex; align-items: center; gap: 8px; font-size: 10px; color: rgba(255,255,255,0.7); }
-    .video-time { color: rgba(255,255,255,0.5); }
-    .gp-sidebar { width: 220px; background: #fff; display: flex; flex-direction: column; font-size: 12px; }
-    .gp-header { padding: 10px 12px 6px; display: flex; align-items: center; justify-content: space-between; border-bottom: 0.5px solid var(--border); }
-    .gp-title { display: flex; align-items: center; gap: 5px; font-weight: 600; font-size: 12px; color: var(--text); }
-    .gp-count { font-size: 10px; background: var(--green-light); color: var(--green); padding: 1px 7px; border-radius: 99px; font-weight: 500; }
-    .gp-session-title { padding: 6px 12px; font-size: 10px; font-weight: 500; color: var(--muted); border-bottom: 0.5px solid var(--border); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .gp-pins { flex: 1; overflow: hidden; padding: 4px 0; }
-    .gp-pin { display: flex; align-items: flex-start; gap: 8px; padding: 4px 12px; }
-    .gp-pin.active { background: #f0f8eb; }
-    .gp-ts { background: var(--green); color: #fff; font-size: 9px; font-weight: 600; font-family: monospace; padding: 1px 5px; border-radius: 3px; flex-shrink: 0; margin-top: 1px; }
-    .gp-ts.active-ts { background: #27500A; }
-    .gp-note { font-size: 11px; color: var(--text); line-height: 1.4; }
-    .gp-footer { border-top: 0.5px solid var(--border); padding: 7px 10px; }
-    .gp-pin-input { background: #f8f9f6; border: 0.5px solid var(--border); border-radius: 4px; padding: 4px 8px; font-size: 10px; color: var(--muted); margin-bottom: 6px; }
-    .gp-actions { display: flex; gap: 5px; justify-content: flex-end; }
-    .gp-action-btn { font-size: 10px; padding: 3px 8px; border-radius: 4px; border: 0.5px solid var(--border); color: var(--muted); cursor: pointer; background: #fff; }
-    .gp-action-btn:first-child { background: var(--green-light); color: var(--green); border-color: #c6e0a8; }
+    .mockup-frame img { display: block; width: 100%; height: auto; }
 
     /* PLATFORMS */
     .platforms { text-align: center; padding: 24px; border-top: 0.5px solid var(--border); border-bottom: 0.5px solid var(--border); background: var(--bg-alt); }
     .platforms p { font-size: 12px; color: var(--muted); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.07em; }
     .platform-list { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
     .platform-list span { font-size: 13px; color: var(--muted); font-weight: 500; }
+    .platforms .platform-note { font-size: 12px; color: var(--muted); text-transform: none; letter-spacing: 0; margin: 10px 0 0; }
 
     /* FEATURES */
     .features { max-width: 960px; margin: 0 auto; padding: 72px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px; }
@@ -166,8 +138,6 @@
       nav { padding: 12px 20px; }
       .nav-links { gap: 14px; }
       footer { padding: 20px; flex-direction: column; align-items: flex-start; }
-      .mockup-body { height: auto; flex-direction: column; }
-      .gp-sidebar { width: 100%; border-top: 0.5px solid var(--border); }
     }
   </style>
 </head>
@@ -175,16 +145,18 @@
 
   <nav>
     <div class="nav-logo">
-      <svg viewBox="0 0 32 32" fill="none">
-        <rect x="2" y="9" width="28" height="17" rx="3" fill="#97C459" fill-opacity="0.2"/>
-        <rect x="2" y="9" width="28" height="17" rx="3" stroke="#3B6D11" stroke-width="1.5"/>
-        <circle cx="14" cy="17.5" r="2" fill="#3B6D11"/>
-        <line x1="14" y1="9" x2="14" y2="26" stroke="#3B6D11" stroke-width="1" stroke-dasharray="2 2" stroke-opacity="0.5"/>
-        <line x1="14" y1="2" x2="14" y2="9" stroke="#3B6D11" stroke-width="1.3" stroke-linecap="round"/>
-        <line x1="10.5" y1="4.5" x2="14" y2="3" stroke="#3B6D11" stroke-width="1" stroke-linecap="round"/>
-        <line x1="17.5" y1="4.5" x2="14" y2="3" stroke="#3B6D11" stroke-width="1" stroke-linecap="round"/>
-        <line x1="11" y1="7" x2="14" y2="5.5" stroke="#3B6D11" stroke-width="1" stroke-linecap="round"/>
-        <line x1="17" y1="7" x2="14" y2="5.5" stroke="#3B6D11" stroke-width="1" stroke-linecap="round"/>
+      <svg viewBox="0 0 128 128" aria-hidden="true">
+        <defs><clipPath id="gp-logo-tile"><rect x="11" y="11" width="107" height="107" rx="22"/></clipPath></defs>
+        <path fill="#eaf3de" fill-rule="evenodd" d="M33 11H96A22 22 0 0 1 118 33V96A22 22 0 0 1 96 118H33A22 22 0 0 1 11 96V33A22 22 0 0 1 33 11Z M18 66H111V101H18Z"/>
+        <path fill="#c8e4af" fill-opacity="0.47" fill-rule="evenodd" d="M18 66H111V101H18Z M18 82H111V86H18Z M52 66H56V74H52Z M52 92H56V100H52Z"/>
+        <path fill="#3b6d11" fill-rule="evenodd" clip-path="url(#gp-logo-tile)" d="M11 57H118V110H11Z M18 66H111V101H18Z"/>
+        <rect x="18" y="82" width="93" height="4" fill="#3b6d11" fill-opacity="0.31"/>
+        <rect x="52" y="66" width="4" height="8" fill="#3b6d11" fill-opacity="0.63"/>
+        <rect x="52" y="92" width="4" height="8" fill="#3b6d11" fill-opacity="0.63"/>
+        <circle cx="54.5" cy="83.5" r="7.5" fill="#3b6d11"/>
+        <rect x="52" y="24" width="4" height="33" fill="#3b6d11"/>
+        <path fill="#3b6d11" d="M43 19C43 17 44.5 16 46.5 16C49 16.3 51.5 17 54 18C56.5 17 59 16.3 61.5 16C63.5 16 66 17 66 19.5C66 22 61 24.5 54 25C47 24.5 43 22 43 19Z"/>
+        <path fill="#3b6d11" d="M39 27C39 25.5 40.5 24.8 42.5 25C46 25.5 49.5 26.8 52 28H56C58.5 26.8 62 25.5 65.5 25C68.5 24.8 71 25.5 71 28C71 31.5 63 35 54 36C45 35 39 31.5 39 27Z"/>
       </svg>
       Grovepin
     </div>
@@ -210,108 +182,7 @@
   <!-- HERO MOCKUP -->
   <div class="hero-mockup">
     <div class="mockup-frame">
-      <div class="mockup-bar">
-        <div class="mockup-dots"><span></span><span></span><span></span></div>
-        <div class="mockup-url">youtube.com/watch?v=aircAruvnKk</div>
-        <div class="mockup-icons">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#9E9080" stroke-width="1.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-        </div>
-      </div>
-      <div class="mockup-body">
-        <div class="mockup-video">
-          <div class="yt-nav">
-            <div class="yt-logo">
-              <svg width="16" height="11" viewBox="0 0 90 63" fill="none"><rect width="90" height="63" rx="13" fill="#FF0000"/><polygon points="36,15 36,48 63,31.5" fill="white"/></svg>
-              <span>YouTube</span>
-            </div>
-            <div class="yt-search">Search</div>
-          </div>
-          <div class="video-content">
-            <svg class="video-illustration" viewBox="0 0 560 290" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-              <rect width="560" height="290" fill="#0a0a0a"/>
-              <circle cx="108" cy="55" r="8" fill="none" stroke="#fff" stroke-width="1.1" opacity="0.6"/>
-              <circle cx="108" cy="90" r="8" fill="none" stroke="#fff" stroke-width="1.1" opacity="0.6"/>
-              <circle cx="108" cy="125" r="8" fill="none" stroke="#fff" stroke-width="1.1" opacity="0.6"/>
-              <circle cx="108" cy="160" r="8" fill="none" stroke="#fff" stroke-width="1.1" opacity="0.6"/>
-              <circle cx="108" cy="195" r="8" fill="none" stroke="#fff" stroke-width="1.1" opacity="0.6"/>
-              <circle cx="108" cy="230" r="8" fill="none" stroke="#fff" stroke-width="1.1" opacity="0.6"/>
-              <circle cx="210" cy="74" r="8" fill="#fff" opacity="0.85"/>
-              <circle cx="210" cy="114" r="8" fill="none" stroke="#fff" stroke-width="1.1" opacity="0.4"/>
-              <circle cx="210" cy="154" r="8" fill="#fff" opacity="0.85"/>
-              <circle cx="210" cy="194" r="8" fill="none" stroke="#fff" stroke-width="1.1" opacity="0.4"/>
-              <circle cx="312" cy="94" r="8" fill="none" stroke="#fff" stroke-width="1.1" opacity="0.5"/>
-              <circle cx="312" cy="144" r="8" fill="#fff" opacity="0.9"/>
-              <circle cx="312" cy="194" r="8" fill="none" stroke="#fff" stroke-width="1.1" opacity="0.5"/>
-              <circle cx="414" cy="78" r="7" fill="none" stroke="#fff" stroke-width="1.1" opacity="0.35"/>
-              <circle cx="414" cy="108" r="7" fill="none" stroke="#fff" stroke-width="1.1" opacity="0.35"/>
-              <circle cx="414" cy="138" r="7" fill="none" stroke="#fff" stroke-width="1.1" opacity="0.35"/>
-              <circle cx="414" cy="168" r="7" fill="none" stroke="#fff" stroke-width="1.1" opacity="0.35"/>
-              <circle cx="414" cy="198" r="7" fill="none" stroke="#4FC3F7" stroke-width="1.8" opacity="1"/>
-              <line x1="116" y1="125" x2="202" y2="154" stroke="#FAC775" stroke-width="0.8" opacity="0.5"/>
-              <line x1="116" y1="160" x2="202" y2="154" stroke="#FAC775" stroke-width="0.8" opacity="0.5"/>
-              <line x1="218" y1="74" x2="304" y2="144" stroke="#FAC775" stroke-width="1" opacity="0.6"/>
-              <line x1="218" y1="154" x2="304" y2="144" stroke="#FAC775" stroke-width="1" opacity="0.6"/>
-              <line x1="320" y1="144" x2="407" y2="198" stroke="#4FC3F7" stroke-width="1.5" opacity="0.9"/>
-              <line x1="116" y1="55" x2="202" y2="74" stroke="#fff" stroke-width="0.3" opacity="0.1"/>
-              <line x1="116" y1="90" x2="202" y2="114" stroke="#fff" stroke-width="0.3" opacity="0.1"/>
-              <line x1="116" y1="195" x2="202" y2="194" stroke="#fff" stroke-width="0.3" opacity="0.1"/>
-              <line x1="218" y1="114" x2="304" y2="94" stroke="#fff" stroke-width="0.3" opacity="0.1"/>
-              <line x1="218" y1="194" x2="304" y2="194" stroke="#fff" stroke-width="0.3" opacity="0.1"/>
-              <line x1="320" y1="94" x2="407" y2="78" stroke="#fff" stroke-width="0.3" opacity="0.1"/>
-              <line x1="320" y1="194" x2="407" y2="168" stroke="#fff" stroke-width="0.3" opacity="0.1"/>
-              <text x="292" y="36" fill="white" font-size="13" font-family="sans-serif" opacity="0.9" text-anchor="middle">Neuron</text>
-              <text x="292" y="54" fill="#4FC3F7" font-size="10" opacity="0.85" text-anchor="middle">↓</text>
-              <text x="355" y="68" fill="white" font-size="10" font-family="sans-serif" opacity="0.75">Thing that holds</text>
-              <text x="355" y="82" fill="white" font-size="10" font-family="sans-serif" opacity="0.75">a number</text>
-              <text x="90" y="265" fill="white" font-size="9" font-family="monospace" opacity="0.4" text-anchor="middle">784</text>
-              <rect x="10" y="10" width="34" height="16" rx="3" fill="#3D8A5C"/>
-              <text x="27" y="22" fill="white" font-size="7.5" font-family="sans-serif" text-anchor="middle" font-weight="600">LIVE</text>
-            </svg>
-          </div>
-          <div class="video-progress">
-            <div class="progress-bar"><div class="progress-fill"></div></div>
-            <div class="video-controls">
-              <span>▶</span>
-              <span class="video-time">5:37 / 19:13</span>
-              <span style="margin-left:auto">⛶</span>
-            </div>
-          </div>
-        </div>
-        <div class="gp-sidebar">
-          <div class="gp-header">
-            <div class="gp-title">
-              <svg width="12" height="12" viewBox="0 0 32 32" fill="none">
-                <rect x="2" y="9" width="28" height="17" rx="3" fill="#97C459" fill-opacity="0.3"/>
-                <rect x="2" y="9" width="28" height="17" rx="3" stroke="#3B6D11" stroke-width="1.5"/>
-                <circle cx="14" cy="17.5" r="2" fill="#3B6D11"/>
-                <line x1="14" y1="9" x2="14" y2="26" stroke="#3B6D11" stroke-width="1" stroke-dasharray="2 2" stroke-opacity="0.5"/>
-                <line x1="14" y1="2" x2="14" y2="9" stroke="#3B6D11" stroke-width="1.3" stroke-linecap="round"/>
-              </svg>
-              <span>Grovepin</span>
-            </div>
-            <div class="gp-count">9 pins</div>
-          </div>
-          <div class="gp-session-title">But what is a neural network?</div>
-          <div class="gp-pins">
-            <div class="gp-pin"><span class="gp-ts">0:07</span><span class="gp-note">Neural network intro</span></div>
-            <div class="gp-pin"><span class="gp-ts">1:18</span><span class="gp-note">Series preview</span></div>
-            <div class="gp-pin"><span class="gp-ts">2:42</span><span class="gp-note">What are neurons</span></div>
-            <div class="gp-pin"><span class="gp-ts">3:43</span><span class="gp-note">Introducing layers</span></div>
-            <div class="gp-pin active"><span class="gp-ts active-ts">5:37</span><span class="gp-note">Why layers matter</span></div>
-            <div class="gp-pin"><span class="gp-ts">9:49</span><span class="gp-note">Edge detection example</span></div>
-            <div class="gp-pin"><span class="gp-ts">11:34</span><span class="gp-note">Counting weights</span></div>
-            <div class="gp-pin"><span class="gp-ts">12:43</span><span class="gp-note">How learning relates</span></div>
-            <div class="gp-pin"><span class="gp-ts">13:47</span><span class="gp-note">Notation &amp; linear algebra</span></div>
-          </div>
-          <div class="gp-footer">
-            <div class="gp-pin-input">Pin a moment…</div>
-            <div class="gp-actions">
-              <span class="gp-action-btn">Summarise</span>
-              <span class="gp-action-btn">↓ Export</span>
-            </div>
-          </div>
-        </div>
-      </div>
+      <img src="assets/hero-youtube.png" width="1897" height="916" alt="Grovepin sidebar on a YouTube video, listing timestamped pins" loading="eager" fetchpriority="high"/>
     </div>
   </div>
 
@@ -321,8 +192,10 @@
     <div class="platform-list">
       <span>YouTube</span><span>Vimeo</span><span>Coursera</span>
       <span>Udemy</span><span>Loom</span><span>LinkedIn Learning</span>
-      <span>Wistia</span><span>+ any HTML5 video</span>
+      <span>Wistia</span><span>OneDrive</span><span>Notion</span>
+      <span>+ any HTML5 video</span>
     </div>
+    <p class="platform-note">OneDrive works when you open a video by its direct link.</p>
   </div>
 
   <!-- FEATURES -->
@@ -343,9 +216,24 @@
       <p>Click any timestamp in your notes and the video seeks to that exact moment and resumes playing.</p>
     </div>
     <div class="feature">
+      <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+      <h3>Pin search</h3>
+      <p>Type three letters or more to filter your pins by their note text. Find any moment fast.</p>
+    </div>
+    <div class="feature">
       <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
       <h3>AI summary</h3>
-      <p>After 7+ pins, summarise your notes into key points with AI. Summary is saved with your session. 10 free summaries per month — no API key needed.</p>
+      <p>Get a summary once you have 7 or more pins. 10 free per month, or add your own Anthropic API key for no monthly limit.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></div>
+      <h3>Saved summaries</h3>
+      <p>Your last summary is saved with each session. Come back later and read it again without summarising twice.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></div>
+      <h3>Your own API key</h3>
+      <p>Prefer to use your own Anthropic key? Add it in Settings. Your key stays on your device.</p>
     </div>
     <div class="feature">
       <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div>
@@ -355,7 +243,7 @@
     <div class="feature">
       <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
       <h3>Private by default</h3>
-      <p>All notes stay on your device in local browser storage. Nothing is synced to any server. No account required.</p>
+      <p>Your pins and sessions stay on your device in local browser storage. No account needed.</p>
     </div>
     <div class="feature">
       <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></div>
